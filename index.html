@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Traffic Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>Distributed Traffic Monitoring System</h1>
+    <p>Monitor traffic conditions at multiple road junctions</p>
+    <span id="connection">Connecting to server...</span>
+</header>
+
+<main>
+    <section class="summary">
+        <div class="card">
+            <h3>Total Junctions</h3>
+            <p id="totalJunctions">0</p>
+        </div>
+        <div class="card">
+            <h3>Online Junctions</h3>
+            <p id="onlineJunctions">0</p>
+        </div>
+        <div class="card">
+            <h3>Offline Junctions</h3>
+            <p id="offlineJunctions">0</p>
+        </div>
+        <div class="card">
+            <h3>Heavy Traffic</h3>
+            <p id="heavyJunctions">0</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Traffic Junction Status</h2>
+        <div id="junctionGrid" class="junction-grid">
+            Loading junctions...
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Submit Traffic Data</h2>
+
+        <form id="trafficForm">
+            <label for="junctionSelect">Select Junction</label>
+            <select id="junctionSelect">
+                <option value="1">College Road Junction</option>
+                <option value="2">Bus Stand Junction</option>
+                <option value="3">Market Road Junction</option>
+            </select>
+
+            <label for="vehicleCount">Number of Vehicles</label>
+            <input type="number" id="vehicleCount"
+                   min="0" max="100000" value="20" required>
+
+            <button type="submit">Submit Traffic Data</button>
+            <p id="formMessage"></p>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Traffic Analysis Chart</h2>
+        <div class="chart-container">
+            <canvas id="trafficChart"></canvas>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Recent Traffic Records</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Junction</th>
+                        <th>Vehicles</th>
+                        <th>Traffic Level</th>
+                        <th>Recorded At</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <tr>
+                        <td colspan="4">No records available</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>5th Semester CSE Mini Project | Distributed Systems</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
